@@ -37,7 +37,7 @@
 //! use aquarelle::{render_aquarelle_orb, AquarelleParams};
 //! use tiny_skia::{Color, Pixmap};
 //!
-//! let mut pix = Pixmap::new(128, 128).unwrap();
+//! let mut pix = Pixmap::new(128, 128).expect("128x128 pixmap should allocate");
 //! pix.fill(Color::from_rgba8(0, 0, 0, 255));
 //!
 //! render_aquarelle_orb(
@@ -78,7 +78,7 @@ use tiny_skia::{
 /// Intensities of the four aquarelle elements. Each value is interpreted
 /// in `0.0..=1.0`; out-of-range inputs are clamped internally so the
 /// caller can pass raw slider values without pre-validation.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct AquarelleParams {
     /// Number and strength of the small same-color satellite gradients
     /// scattered around the orb. `0.0` = none, `1.0` = three full
@@ -359,13 +359,13 @@ impl AquarelleBleedParams {
 /// use tiny_skia::{Color, Paint, PathBuilder, Pixmap, Transform, FillRule};
 ///
 /// // Start from a white page with a single black dot.
-/// let mut pix = Pixmap::new(64, 64).unwrap();
+/// let mut pix = Pixmap::new(64, 64).expect("64x64 pixmap should allocate");
 /// pix.fill(Color::from_rgba8(255, 255, 255, 255));
 /// let mut paint = Paint::default();
 /// paint.set_color_rgba8(0, 0, 0, 255);
 /// let mut pb = PathBuilder::new();
 /// pb.push_circle(32.0, 32.0, 4.0);
-/// let path = pb.finish().unwrap();
+/// let path = pb.finish().expect("circle path should build");
 /// pix.fill_path(&path, &paint, FillRule::Winding, Transform::identity(), None);
 ///
 /// render_aquarelle_bleed_pass(
@@ -968,6 +968,40 @@ mod tests {
         assert_eq!(p.bloom, 0.0);
         assert_eq!(p.offset, 1.0);
         assert_eq!(p.halo, 0.0);
+    }
+
+    #[test]
+    fn params_partial_eq_compares_whole_value() {
+        // PartialEq lets UI / diff tests compare params with assert_eq!
+        // instead of field-by-field checks.
+        let base = AquarelleParams::default();
+        assert_eq!(base, AquarelleParams::default());
+        assert_ne!(base, AquarelleParams { bleed: 1.0, ..base });
+        assert_ne!(base, AquarelleParams { bloom: 1.0, ..base });
+        assert_ne!(
+            base,
+            AquarelleParams {
+                offset: 1.0,
+                ..base
+            }
+        );
+        assert_ne!(base, AquarelleParams { halo: 1.0, ..base });
+        // clamped() results are comparable as whole values too.
+        assert_eq!(
+            AquarelleParams {
+                bleed: 2.0,
+                bloom: -0.5,
+                offset: 10.0,
+                halo: -10.0,
+            }
+            .clamped(),
+            AquarelleParams {
+                bleed: 1.0,
+                bloom: 0.0,
+                offset: 1.0,
+                halo: 0.0,
+            }
+        );
     }
 
     #[test]

@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `AquarelleParams` now derives `PartialEq`, so callers can compare
+  params as whole values with `assert_eq!` in UI / diff tests
+  (non-breaking addition).
+
 ## [0.3.0] — 2026-06-11
 
 Third release. Adds the **spiral bleed** (にじみ) — a second, per-primitive
