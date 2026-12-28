@@ -164,11 +164,8 @@ on Cloudflare Pages.
   halo saturation boost + seed-derived paper grain). The original
   `render_aquarelle_orb` API is unchanged. See
   [Issue #2](https://github.com/kako-jun/aquarelle/issues/2).
-- **v0.1.0** — extracted from `orber-core v0.3.x`'s in-tree `aquarelle`
-  module, where it has been in production since 2026-04 (see
-  [`orber` PR #30 / Issue #8](https://github.com/kako-jun/orber/issues/8)).
-  API is stable; the breakout closes orber Issue #10 and unblocks
-  `blueprinter` adopting the same texture set.
+- **v0.1.0** — extracted from `orber-core`'s in-tree `aquarelle`
+  module. API is stable.
 
 ## License
 
