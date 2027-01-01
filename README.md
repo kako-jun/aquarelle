@@ -4,6 +4,11 @@
 [![docs.rs](https://img.shields.io/docsrs/aquarelle)](https://docs.rs/aquarelle)
 [![CI](https://github.com/kako-jun/aquarelle/actions/workflows/ci.yml/badge.svg)](https://github.com/kako-jun/aquarelle/actions/workflows/ci.yml)
 
+<p>
+  <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-0ec36529&format=image&theme=github" alt="Visitors" align="middle"></a>
+  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-0ec36529&format=image" alt="Welcome" align="middle"></a>
+</p>
+
 Watercolor-style **soft-bleed orb rendering** on a `tiny_skia::Pixmap`.
 
 Given a center, a radius, an RGB color, and a `u64` seed, `aquarelle`
