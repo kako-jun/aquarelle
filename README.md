@@ -3,10 +3,15 @@
 [![crates.io](https://img.shields.io/crates/v/aquarelle.svg)](https://crates.io/crates/aquarelle)
 [![docs.rs](https://img.shields.io/docsrs/aquarelle)](https://docs.rs/aquarelle)
 [![CI](https://github.com/kako-jun/aquarelle/actions/workflows/ci.yml/badge.svg)](https://github.com/kako-jun/aquarelle/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-0ec36529&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-0ec36529&format=image" alt="Welcome" align="middle"></a>
+</p>
+
+<p>
+  <a href="https://idle-agent-hub.llll-ll.com/"><img src="https://idle-agent-hub.llll-ll.com/badge/navy.webp" width="160" alt="Spare tokens? (idle-agent-hub)"></a>
 </p>
 
 Watercolor-style **soft-bleed orb rendering** on a `tiny_skia::Pixmap`.
@@ -21,6 +26,43 @@ Originally written as the texture set inside the
 [`orber`](https://crates.io/crates/orber) abstract-mood-image
 generator; lifted into its own crate so other watercolor / sumi
 renderers (e.g. `blueprinter`) can share the same engine.
+
+## The four elements
+
+| Knob | Range | What it does |
+|---|---|---|
+| `bleed` | `0.0 .. 1.0` | Number and size of same-color satellite gradients scattered around the orb (film grain / paper bleed). |
+| `bloom` | `0.0 .. 1.0` | A near-white core inside the inner ~30 % of the radius so the orb reads as a light source. |
+| `offset` | `0.0 .. 1.0` | Decouples the gradient center from the geometric center by up to 25 % of the radius along a seed-derived angle. |
+| `halo` | `0.0 .. 1.0` | Saturation boost on the outer falloff (film halation feel). |
+
+`AquarelleParams::default()` sets every knob to `0.5` for a calm
+mid-strength orb.
+
+## Renderer-agnostic on purpose
+
+`aquarelle` does **not** know what's already on the pixmap, what the
+rest of your scene looks like, or how you intend to encode the
+result. It composites four watercolor layers onto the buffer you
+hand it; you decide background fill, layout, output format. This
+keeps the crate usable from CLIs (PNG via `image`), browser
+visualizers (`OffscreenCanvas` + `wasm-bindgen`), and animation
+pipelines (frame-by-frame `Pixmap` reuse) with the same code.
+
+## Determinism
+
+Identical `(center, radius, color, seed, params)` produce
+byte-identical pixels. Internal RNG is seeded per call via
+`ChaCha8Rng::seed_from_u64(seed)` and never touches `thread_rng`,
+so animation pipelines that re-render the same orb every frame
+get a stable visual.
+
+## wasm friendliness
+
+The crate's only dependencies are `tiny-skia`, `palette`, `rand`,
+and `rand_chacha` — all wasm-compatible. It is used in production
+from [`orber-wasm`](https://github.com/kako-jun/orber/tree/main/crates/wasm)
+on Cloudflare Pages.
 
 ## Install
 
@@ -125,43 +167,6 @@ let rgb = aqua_character_cpu([0.2, 0.5, 0.9], alpha, p.bloom, p.halo);
 let _ = (scale, rgb);
 ```
 
-## The four elements
-
-| Knob | Range | What it does |
-|---|---|---|
-| `bleed` | `0.0 .. 1.0` | Number and size of same-color satellite gradients scattered around the orb (film grain / paper bleed). |
-| `bloom` | `0.0 .. 1.0` | A near-white core inside the inner ~30 % of the radius so the orb reads as a light source. |
-| `offset` | `0.0 .. 1.0` | Decouples the gradient center from the geometric center by up to 25 % of the radius along a seed-derived angle. |
-| `halo` | `0.0 .. 1.0` | Saturation boost on the outer falloff (film halation feel). |
-
-`AquarelleParams::default()` sets every knob to `0.5` for a calm
-mid-strength orb.
-
-## Renderer-agnostic on purpose
-
-`aquarelle` does **not** know what's already on the pixmap, what the
-rest of your scene looks like, or how you intend to encode the
-result. It composites four watercolor layers onto the buffer you
-hand it; you decide background fill, layout, output format. This
-keeps the crate usable from CLIs (PNG via `image`), browser
-visualizers (`OffscreenCanvas` + `wasm-bindgen`), and animation
-pipelines (frame-by-frame `Pixmap` reuse) with the same code.
-
-## Determinism
-
-Identical `(center, radius, color, seed, params)` produce
-byte-identical pixels. Internal RNG is seeded per call via
-`ChaCha8Rng::seed_from_u64(seed)` and never touches `thread_rng`,
-so animation pipelines that re-render the same orb every frame
-get a stable visual.
-
-## wasm friendliness
-
-The crate's only dependencies are `tiny-skia`, `palette`, `rand`,
-and `rand_chacha` — all wasm-compatible. It is used in production
-from [`orber-wasm`](https://github.com/kako-jun/orber/tree/main/crates/wasm)
-on Cloudflare Pages.
-
 ## Status
 
 - **v0.2.0** — adds `render_aquarelle_bleed_pass` for bleeding an
@@ -172,6 +177,21 @@ on Cloudflare Pages.
 - **v0.1.0** — extracted from `orber-core`'s in-tree `aquarelle`
   module. API is stable.
 
+## Documentation
+
+- [API documentation (docs.rs)](https://docs.rs/aquarelle)
+- [Changelog](CHANGELOG.md)
+
+## Contributing
+
+Issues and pull requests are welcome. Contributions are under the MIT License.
+
+## Author
+
+kako-jun — https://llll-ll.com / https://github.com/kako-jun
+
 ## License
 
-MIT
+[MIT](LICENSE)
+
+Third-party materials (code, fonts, images, data) remain under their own licenses.
