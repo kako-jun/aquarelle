@@ -1,9 +1,6 @@
 # aquarelle
 
-[![crates.io](https://img.shields.io/crates/v/aquarelle.svg)](https://crates.io/crates/aquarelle)
-[![docs.rs](https://img.shields.io/docsrs/aquarelle)](https://docs.rs/aquarelle)
-[![CI](https://github.com/kako-jun/aquarelle/actions/workflows/ci.yml/badge.svg)](https://github.com/kako-jun/aquarelle/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/kako-jun/aquarelle/actions/workflows/ci.yml/badge.svg)](https://github.com/kako-jun/aquarelle/actions/workflows/ci.yml) [![crates.io](https://img.shields.io/crates/v/aquarelle.svg)](https://crates.io/crates/aquarelle) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![docs.rs](https://img.shields.io/docsrs/aquarelle)](https://docs.rs/aquarelle)
 
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-0ec36529&format=image&theme=github" alt="Visitors" align="middle"></a>
